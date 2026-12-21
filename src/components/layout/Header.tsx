@@ -22,8 +22,8 @@ export default function Header() {
       <div className="topbar"><div className="container topbar-inner"><span>Lagos, Nigeria</span><a href="tel:+2349039971286"><Phone size={14}/> +234 903 997 1286</a></div></div>
       <header className="header"><div className="container nav-inner">
         <Link href="/" className="brand" aria-label="Zikorra Academy home"><Image className="brand-logo" src="/images/zikorra-mark.png" alt="Zikorra Technologies logo" width={58} height={58} /><span><strong>ZIKORRA</strong><small>ACADEMY</small></span></Link>
-        <button className="menu-btn" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle navigation">{open?<X/>:<Menu/>}</button>
-        <nav className={open?"nav-open":"nav"} aria-label="Primary navigation">{links.map(link => <Link key={link.href} href={link.href} onClick={()=>setOpen(false)} className={pathname===link.href?"active":""}>{link.label}</Link>)}</nav>
+        <button className="menu-btn" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="primary-navigation" aria-label="Toggle navigation">{open?<X/>:<Menu/>}</button>
+        <nav id="primary-navigation" className={`nav${open ? " nav-open" : ""}`} aria-label="Primary navigation">{links.map(link => <Link key={link.href} href={link.href} onClick={()=>setOpen(false)} className={pathname===link.href?"active":""}>{link.label}</Link>)}</nav>
         <Link href="/admissions" className="nav-apply">Apply</Link>
       </div></header>
     </>
