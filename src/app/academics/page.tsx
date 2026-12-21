@@ -1,0 +1,12 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import PageHeader from "@/components/ui/PageHeader";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+export const metadata:Metadata={title:"Academics"};
+export default function Academics(){return <main><PageHeader title="Academics" subtitle="A balanced, inquiry-led curriculum designed to develop capable and compassionate learners." image="/images/school-life/bloombreed-science-lab.jpg"/>
+<section className="section"><div className="container"><div className="section-heading"><span className="eyebrow">Learning stages</span><h2 className="display">Every stage has a clear purpose.</h2></div><div className="grid-3">{[
+["Early Years","A nurturing beginning where language, creativity and social confidence grow through guided play.","/images/school-life/bloombreed-young-learners.jpg"],
+["Primary School","Strong foundations in literacy, numeracy and the sciences, alongside enquiry and expressive learning.","/images/academics/nigeria-students.jpg"],
+["Secondary School","Subject depth, independent study and thoughtful guidance as pupils prepare for future pathways.","/images/school-life/greenoak-classroom-learning.jpg"]].map(([title,text,image])=><article className="card" key={title}><div className="card-image"><Image src={image} alt={title} fill sizes="(max-width:900px) 50vw,33vw"/></div><div className="card-body"><h3 className="display">{title}</h3><p>{text}</p></div></article>)}</div></div></section>
+<section className="section section-soft"><div className="container grid-2"><div><span className="eyebrow">Our approach</span><h2 className="display" style={{color:"#071b3b",fontSize:"clamp(2.5rem,5vw,4.2rem)"}}>Teach for understanding.</h2><p style={{lineHeight:1.8,color:"#687080"}}>Our teaching approach is centred on purposeful instruction, active enquiry and regular feedback. Pupils are encouraged to make connections, communicate clearly and reflect on their progress.</p><Link href="/admissions" className="text-link">Explore admissions <ArrowRight size={16}/></Link></div><div className="card" style={{padding:"35px"}}><h3 className="display">Academic support</h3><p>Individual attention, structured study habits and appropriate intervention can help each pupil progress with confidence.</p><h3 className="display">Co-curricular learning</h3><p>Creativity, sport, technology and leadership experiences broaden learning beyond traditional lessons.</p></div></div></section></main>}

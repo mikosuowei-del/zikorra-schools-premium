@@ -1,69 +1,22 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Atom, BookOpen, HeartHandshake, Microscope, Monitor, Trophy } from "lucide-react";
+import { newsPosts } from "@/data/school";
+import "./page.css";
 
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+  return <main>
+    <section className="hero"><Image src="/images/hero/nigeria-classroom.jpg" alt="Nigerian students learning together in a modern classroom" fill priority sizes="100vw"/><div className="container hero-content"><div className="hero-copy"><span className="eyebrow" style={{color:"#e1c27c"}}>Character · Knowledge · Purpose</span><h1 className="display">A foundation for lasting distinction.</h1><p>Zikorra Academy provides a purposeful Nigerian education that nurtures intellectual curiosity, character and confident future leaders.</p><div className="hero-actions"><Link className="btn btn-primary" href="/admissions">Apply for Admission <ArrowRight size={17}/></Link><Link className="btn btn-outline" href="/about">Explore Our School</Link></div></div></div><div className="hero-badge"><div><strong>TR</strong><span>To Raise &<br/>To Lead</span></div></div></section>
+    <section className="section"><div className="container intro-grid"><div className="intro-image"><Image src="/images/academics/nigeria-students.jpg" alt="Secondary school students engaged in classroom learning" fill sizes="(max-width:900px) 100vw, 45vw"/></div><div className="intro-copy"><span className="eyebrow">Welcome to Zikorra Academy</span><h2 className="display">Education with purpose and heart.</h2><p>We believe that excellent education is both rigorous and deeply personal. Every learner is encouraged to discover their strengths, ask meaningful questions and grow in character.</p><p>Our learning community brings together strong academics, thoughtful pastoral care and a rich programme of cultural and co-curricular experiences.</p><Link href="/about" className="text-link">Discover our story <ArrowRight size={16}/></Link></div></div></section>
+    <section className="section section-soft"><div className="container"><div className="section-heading"><span className="eyebrow">Our programmes</span><h2 className="display">A clear pathway from curiosity to confidence.</h2></div><div className="programme-grid">
+      <article className="programme"><div className="programme-icon"><BookOpen/></div><h3 className="display">Early Years</h3><p>A joyful foundation programme that develops communication, independence and a love of discovery.</p><Link href="/academics" className="text-link">Learn more <ArrowRight size={15}/></Link></article>
+      <article className="programme"><div className="programme-icon"><Atom/></div><h3 className="display">Primary Education</h3><p>A broad, engaging curriculum that builds strong literacy, numeracy and enquiry skills.</p><Link href="/academics" className="text-link">Learn more <ArrowRight size={15}/></Link></article>
+      <article className="programme"><div className="programme-icon"><Microscope/></div><h3 className="display">Secondary Education</h3><p>Structured academic preparation, thoughtful mentorship and subject depth for the future.</p><Link href="/academics" className="text-link">Learn more <ArrowRight size={15}/></Link></article>
+    </div></div></section>
+    <section className="section"><div className="container why-layout"><div className="why-list"><div className="section-heading"><span className="eyebrow">Why Zikorra Academy</span><h2 className="display">More than a place to learn.</h2></div><div className="why-item"><HeartHandshake/><div><h3>Known as individuals</h3><p>Pastoral care and strong relationships help every pupil feel seen, supported and challenged.</p></div></div><div className="why-item"><Monitor/><div><h3>Future-ready learning</h3><p>Digital literacy, problem-solving and thoughtful use of technology support lifelong learning.</p></div></div><div className="why-item"><Trophy/><div><h3>Character through experience</h3><p>Leadership, sport and the arts help pupils develop confidence beyond the classroom.</p></div></div></div><div className="why-image"><Image src="/images/school-life/ict-coding-workshop.jpg" alt="Students participating in an ICT and coding workshop" fill sizes="(max-width:900px) 100vw, 50vw"/></div></div></section>
+    <section className="section section-soft"><div className="container"><div className="section-heading"><span className="eyebrow">Facilities</span><h2 className="display">Spaces created for discovery.</h2></div><div className="facilities-grid"><div className="facility-feature"><Image src="/images/school-life/bloombreed-science-lab.jpg" alt="Students conducting an experiment in a science laboratory" fill sizes="(max-width:900px) 100vw, 60vw"/><div><span className="eyebrow" style={{color:"#dcc58b"}}>Science</span><h3 className="display">Modern laboratories</h3></div></div><div className="facility-small"><Image src="/images/school-life/bloombreed-library-reading.jpg" alt="School library reading area" fill sizes="(max-width:900px) 100vw, 40vw"/><div><h3 className="display">Library</h3></div></div><div className="facility-small"><Image src="/images/school-life/bloombreed-ict-classroom.jpg" alt="ICT learning classroom" fill sizes="(max-width:900px) 100vw, 40vw"/><div><h3 className="display">ICT Centre</h3></div></div></div></div></section>
+    <section><div className="life-strip">{["/images/school-life/music-choir.jpg","/images/school-life/catering-skills.jpg","/images/school-life/robotics-learning.jpg","/images/school-life/bloombreed-cultural-day.jpg"].map((src,index)=><div key={src}><Image src={src} alt={`School life activity ${index+1}`} fill sizes="25vw"/></div>)}</div></section>
+    <section className="section"><div className="container"><div className="section-heading"><span className="eyebrow">Latest news</span><h2 className="display">Stories from our community.</h2></div><div className="grid-3">{newsPosts.map(post=><article className="card" key={post.slug}><Link href={`/news/${post.slug}`}><div className="card-image"><Image src={post.image} alt={post.title} fill sizes="(max-width:900px) 50vw, 33vw"/></div><div className="card-body"><span className="eyebrow">{post.category} · {post.date}</span><h3 className="display">{post.title}</h3><p>{post.excerpt}</p></div></Link></article>)}</div></div></section>
+    <section className="cta-section"><span className="eyebrow" style={{color:"#dcc58b"}}>Admissions</span><h2 className="display">Begin your Zikorra Academy journey.</h2><p>Speak with our admissions team to learn more about available entry levels.</p><div className="hero-actions"><Link href="/admissions" className="btn btn-primary">Start an Enquiry</Link><Link href="/contact" className="btn btn-outline">Contact the School</Link></div></section>
+  </main>;
 }
