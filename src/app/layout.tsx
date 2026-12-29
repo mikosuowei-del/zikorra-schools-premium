@@ -16,7 +16,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://zikorra-schools.vercel.app"),
+  metadataBase: new URL("https://zikorra-schools-premium.vercel.app"),
   title: {
     default: "Zikorra Schools | Excellence in Education",
     template: "%s | Zikorra Schools",
@@ -27,13 +27,13 @@ export const metadata: Metadata = {
     title: "Zikorra Schools | Excellence in Education",
     description:
       "Discover Zikorra Schools, our academic programmes, facilities, school activities, and admission opportunities.",
-    url: "https://zikorra-schools.vercel.app/",
+    url: "https://zikorra-schools-premium.vercel.app/",
     siteName: "Zikorra Schools",
     locale: "en_NG",
     type: "website",
     images: [
       {
-        url: "/opengraph-image.png",
+        url: "https://zikorra-schools-premium.vercel.app/opengraph-image.png",
         width: 1200,
         height: 630,
         alt: "Zikorra Schools - Excellence in Education",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     title: "Zikorra Schools | Excellence in Education",
     description:
       "Discover Zikorra Schools, our academic programmes, facilities, school activities, and admission opportunities.",
-    images: ["/opengraph-image.png"],
+    images: ["https://zikorra-schools-premium.vercel.app/opengraph-image.png"],
   },
 };
 
