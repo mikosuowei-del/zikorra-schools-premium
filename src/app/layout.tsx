@@ -16,8 +16,37 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Zikorra Academy | Premium Nigerian Education", template: "%s | Zikorra Academy" },
-  description: "Zikorra Academy is a demonstration premium Nigerian school website by Zikorra Technologies.",
+  metadataBase: new URL("https://zikorra-schools.vercel.app"),
+  title: {
+    default: "Zikorra Schools | Excellence in Education",
+    template: "%s | Zikorra Schools",
+  },
+  description:
+    "Discover Zikorra Schools, our academic programmes, facilities, school activities, and admission opportunities.",
+  openGraph: {
+    title: "Zikorra Schools | Excellence in Education",
+    description:
+      "Discover Zikorra Schools, our academic programmes, facilities, school activities, and admission opportunities.",
+    url: "https://zikorra-schools.vercel.app/",
+    siteName: "Zikorra Schools",
+    locale: "en_NG",
+    type: "website",
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Zikorra Schools - Excellence in Education",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Zikorra Schools | Excellence in Education",
+    description:
+      "Discover Zikorra Schools, our academic programmes, facilities, school activities, and admission opportunities.",
+    images: ["/opengraph-image.png"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
